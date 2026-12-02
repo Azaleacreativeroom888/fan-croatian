@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manga s Jadrana | Azalea Creative Room</title>
+<meta name="description" content="Manga i ilustracije na hrvatskom jeziku, iz Japana na Jadran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400&family=Source+Sans+3:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --red:#d6202f;      /* šahovnica crvena */
+  --navy:#0f2a5c;     /* zastava, plava */
+  --sea:#1f6fa8;      /* Jadran */
+  --stone:#f6f2ea;    /* dalmatinski kamen */
+  --ink:#1b2333;
+  --line:#d9d2c3;
+  --serif:"Alegreya","Georgia",serif;
+  --sans:"Source Sans 3","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--stone);color:var(--ink);line-height:1.7;font-size:17px}
+a{color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+
+/* zastavne pruge: crvena, bijela, plava */
+.tricolor{height:10px;background:linear-gradient(var(--red) 0 33.4%,#fff 33.4% 66.6%,var(--navy) 66.6%)}
+
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.35rem;color:var(--navy);text-decoration:none}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;color:var(--ink);font-weight:600;padding:4px 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--red)}
+
+main{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* hero: šahovnica je jedini veliki element */
+.hero{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:44px;align-items:center;padding:64px 0 56px}
+.shield{
+  aspect-ratio:5/6;width:100%;
+  border:6px solid var(--navy);
+  border-radius:6px 6px 50% 50% / 6px 6px 38% 38%;
+  background:
+    conic-gradient(var(--red) 25%,#fff 0 50%,var(--red) 0 75%,#fff 0) 0 0/40% 33.34%;
+  background:
+    repeating-conic-gradient(var(--red) 0 25%,#fff 0 50%) 0 0/40% 33.34%;
+  box-shadow:6px 6px 0 var(--sea);
+}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;color:var(--navy);letter-spacing:-.01em}
+.hero p.lead{font-family:var(--serif);font-size:1.3rem;margin:20px 0 28px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 24px;font-weight:600;text-decoration:none;border:2px solid var(--navy);border-radius:2px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#b01824;border-color:#b01824}
+.btn.ghost{color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:1.9rem;color:var(--navy);margin-bottom:6px}
+.sub{color:#4b5568;margin-bottom:24px}
+
+/* galerija: kamene pločice */
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.work a{display:block;text-decoration:none;color:var(--ink)}
+.cover{aspect-ratio:3/4;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:1.1rem;border:1px solid var(--navy)}
+.cover.b{background:var(--navy)}
+.cover.c{background:#fff;color:var(--navy);border-color:var(--red)}
+.work h3{font-family:var(--serif);font-size:1.15rem;margin-top:10px}
+.work span{font-size:.92rem;color:#4b5568}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.entry{background:#fff;border-left:6px solid var(--red);padding:18px 22px}
+.entry time{display:block;font-weight:600;color:var(--sea);font-size:.95rem}
+.log{list-style:none}
+.log li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.log time{flex:0 0 7.2em;color:var(--sea);font-weight:600;font-size:.95rem}
+.more{display:inline-block;margin-top:14px;font-weight:600}
+
+footer{background:var(--navy);color:#e8ecf5;margin-top:24px}
+.checker{height:24px;background:repeating-conic-gradient(var(--red) 0 25%,#fff 0 50%) 0 0/48px 48px}
+.foot{max-width:1040px;margin:0 auto;padding:26px 20px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.95rem}
+.foot a{color:#fff}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:40px 0}
+  .shield{max-width:200px}
+  .two{grid-template-columns:1fr;gap:36px}
+}
+</style>
+</head>
+<body>
+<div class="tricolor" aria-hidden="true"></div>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">Manga s Jadrana</a>
+    <nav aria-label="Glavni izbornik">
+      <ul>
+        <li><a href="index.html" aria-current="page">Početna</a></li>
+        <li><a href="translation.html">Prijevodi</a></li>
+        <li><a href="blog.html">Dnevnik</a></li>
+        <li><a href="gallery.html">Galerija</a></li>
+        <li><a href="contact.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="shield" role="img" aria-label="Šahovnica u obliku štita"></div>
+    <div>
+      <h1>Manga s Jadrana</h1>
+      <p class="lead">Crtam mange i ilustracije u Japanu, a objavljujem ih na hrvatskom. Ovdje su stranice, skice i bilješke s puta prevođenja.</p>
+      <div class="btns">
+        <a class="btn primary" href="gallery.html">Pogledaj galeriju</a>
+        <a class="btn ghost" href="translation.html">Dnevnik prijevoda</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="novo">
+    <h2>Najnovije u galeriji</h2>
+    <p class="sub">Mange i ilustracije, objavljene redom kako nastaju.</p>
+    <div class="shelf">
+      <div class="work"><a href="gallery.html"><div class="cover">Slika uskoro</div><h3>Prva manga</h3><span>Manga · u pripremi</span></a></div>
+      <div class="work"><a href="gallery.html"><div class="cover b">Slika uskoro</div><h3>Ilustracija</h3><span>Ilustracija · u pripremi</span></a></div>
+      <div class="work"><a href="gallery.html"><div class="cover c">Slika uskoro</div><h3>Skica</h3><span>Skica · u pripremi</span></a></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Iz dnevnika</h2>
+      <p class="sub">Kratke bilješke, bez uređivanja.</p>
+      <div class="entry">
+        <time datetime="2026-12-02">2. prosinca 2026.</time>
+        <p>Danas je hladno, a ja crtam. Prva stranica nove mange je gotova, sada slijede dijalozi na hrvatskom.</p>
+      </div>
+      <a class="more" href="blog.html">Svi zapisi</a>
+    </div>
+    <div>
+      <h2>Prijevodi</h2>
+      <p class="sub">Što je prevedeno s japanskog i na što se usput naišlo.</p>
+      <ul class="log">
+        <li><time datetime="2026-12-02">2.12.2026.</time><span>Počelo vođenje dnevnika prijevoda. Prvi unosi uskoro.</span></li>
+      </ul>
+      <a class="more" href="translation.html">Cijeli dnevnik</a>
+    </div>
+  </section>
+
+  <section id="o-meni">
+    <h2>O ovoj stranici</h2>
+    <p class="sub">Azalea Creative Room</p>
+    <p style="max-width:38em">Zovem se Azalea72. Crtam mange, ilustriram i učim prevoditi između japanskog i drugih jezika. Ova je stranica hrvatska kuća za moje radove: mjesto gdje stranice mange stignu do čitatelja na Jadranu, od Istre do Dubrovnika. Dobro došli.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="checker" aria-hidden="true"></div>
+  <div class="foot">
+    <span>© 2026 Azalea Creative Room</span>
+    <span><a href="contact.html">Piši mi</a></span>
+  </div>
+</footer>
+</body>
+</html>
