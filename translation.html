@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prijevodi | Manga s Jadrana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400&family=Source+Sans+3:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --red:#d6202f; --navy:#0f2a5c; --sea:#1f6fa8;
+  --stone:#f6f2ea; --ink:#1b2333; --line:#d9d2c3;
+  --serif:"Alegreya","Georgia",serif;
+  --sans:"Source Sans 3","Segoe UI","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--stone);color:var(--ink);line-height:1.7;font-size:17px}
+a{color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.tricolor{height:10px;background:linear-gradient(var(--red) 0 33.4%,#fff 33.4% 66.6%,var(--navy) 66.6%)}
+
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.35rem;color:var(--navy);text-decoration:none}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;color:var(--ink);font-weight:600;padding:4px 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--red)}
+
+.page-head{background:var(--navy);color:#fff;text-align:center;padding:44px 20px 38px}
+.page-head h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:800}
+.page-head p{margin-top:6px;opacity:.85;font-family:var(--serif);font-style:italic;font-size:1.1rem}
+.checker{height:18px;background:repeating-conic-gradient(var(--red) 0 25%,#fff 0 50%) 0 0/36px 36px}
+
+.layout{max-width:1040px;margin:44px auto 72px;padding:0 20px;display:flex;gap:36px;align-items:flex-start}
+.main-col{flex:3;min-width:0}
+.side-col{flex:1;min-width:210px;position:sticky;top:20px}
+.back{display:inline-block;margin-bottom:26px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red)}
+
+/* bilješka */
+.note{background:#fff;border:1px solid var(--line);margin-bottom:30px}
+.note-head{background:var(--navy);color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);font-family:var(--serif);font-weight:800;display:flex;align-items:center;justify-content:center}
+.jp{font-size:1.15rem;line-height:1.6}
+.jp small{display:block;font-size:.82rem;opacity:.7;margin-top:2px}
+.hr{background:var(--red);color:#fff;padding:14px 22px 14px 58px;font-family:var(--serif);font-size:1.2rem;font-style:italic;line-height:1.5;position:relative}
+.hr::before{content:"";position:absolute;left:22px;top:50%;width:22px;height:22px;transform:translateY(-50%);border:2px solid #fff;background:repeating-conic-gradient(#fff 0 25%,var(--red) 0 50%) 0 0/11px 11px}
+
+.toggle{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 22px;font:600 .95rem var(--sans);color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.toggle:hover{background:var(--stone)}
+.body{padding:20px 22px 8px}
+.body[hidden]{display:none}
+.body h2{font-family:var(--serif);font-size:1.05rem;color:var(--sea);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:12px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.w{font-family:var(--serif);font-weight:700;font-size:1.05rem;color:var(--red);line-height:1.4}
+.d{font-size:.95rem;line-height:1.75}
+.d .ref{opacity:.7;font-size:.9rem}
+.tag{display:inline-block;background:var(--stone);border:1px solid var(--line);color:var(--navy);font-size:.78rem;font-weight:600;padding:0 8px;margin-left:4px;vertical-align:middle}
+
+/* sidebar */
+.side{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);padding:18px 20px}
+.side h3{font-family:var(--serif);font-size:1.1rem;color:var(--navy);margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sidebar-link{display:block;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:9px 6px;border-bottom:1px dashed var(--line)}
+.sidebar-link:last-child{border-bottom:0}
+.sidebar-link:hover{color:var(--red);background:var(--stone)}
+
+footer{background:var(--navy);color:#e8ecf5}
+.foot{max-width:1040px;margin:0 auto;padding:26px 20px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.95rem}
+.foot a{color:#fff}
+
+@media (max-width:760px){
+  .layout{flex-direction:column}
+  .side-col{position:static;width:100%}
+  .row{grid-template-columns:1fr}
+  .note-head{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="tricolor" aria-hidden="true"></div>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">Manga s Jadrana</a>
+    <nav aria-label="Glavni izbornik">
+      <ul>
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="translation.html" aria-current="page">Prijevodi</a></li>
+        <li><a href="blog.html">Dnevnik</a></li>
+        <li><a href="gallery.html">Galerija</a></li>
+        <li><a href="contact.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <h1>Bilješke o prijevodu</h1>
+  <p>Japanski izvornik → hrvatski prijevod + analiza riječi i gramatike</p>
+</div>
+<div class="checker" aria-hidden="true"></div>
+
+<div class="layout">
+  <div class="main-col">
+    <a class="back" href="index.html">← Početna</a>
+
+    <!-- BILJEŠKA ★ : roman -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">★</div>
+        <div class="jp">「私の人生は、その瞬間から始まったような気がする。」<small>小説翻訳 / Književni prijevod</small></div>
+      </div>
+      <div class="hr">Čini mi se da je moj život počeo od tog trenutka.</div>
+      <button class="toggle" aria-expanded="true"><span>単語と文法の分析 / Analiza riječi i gramatike</span><span class="arrow">▲</span></button>
+      <div class="body">
+        <h2>Analiza riječi</h2>
+        <div class="row">
+          <div class="w">Čini mi se</div>
+          <div class="d">「私には〜のように思える」<br>動詞 <em>činiti se</em>（〜に思われる）に、<em>mi</em>（私に）が付いた形。英語の "It seems to me" にほぼ対応。<br><span class="ref">mi は短い形（enklitika）で、文の2番目に置くのがルール。</span></div>
+        </div>
+        <div class="row">
+          <div class="w">da</div>
+          <div class="d">「〜ということ」英語の that。イタリア語と違って、後ろは普通の直説法でよく、接続法は要らない。</div>
+        </div>
+        <div class="row">
+          <div class="w">je počeo</div>
+          <div class="d">「始まった」<span class="tag">perfekt</span><br><em>je</em>（biti の3人称単数）＋ <em>počeo</em>（početi の能動過去分詞）。<br><em>život</em> が男性名詞なので男性形 <em>počeo</em>。女性名詞なら <em>počela</em>。</div>
+        </div>
+        <div class="row">
+          <div class="w">moj život</div>
+          <div class="d"><em>moj</em> = 私の ／ <em>život</em> = 人生・生命（男性名詞）</div>
+        </div>
+        <div class="row">
+          <div class="w">od tog trenutka</div>
+          <div class="d">「その瞬間から」<span class="tag">genitiv</span><br><em>od</em>（〜から）は属格を取る。<em>tog</em> は <em>taj</em>（その）、<em>trenutka</em> は <em>trenutak</em>（瞬間）のそれぞれ属格形。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- BILJEŠKA 1 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">1</div>
+        <div class="jp">「よし！河童を捕まえて一攫千金目指すぞ！」<small>Izvornik / Japanski dijalog</small></div>
+      </div>
+      <div class="hr">Dobro! Uhvatit ću kappu i preko noći postati bogat!</div>
+      <button class="toggle" aria-expanded="true"><span>単語と文法の分析 / Analiza riječi i gramatike</span><span class="arrow">▲</span></button>
+      <div class="body">
+        <h2>Analiza riječi</h2>
+        <div class="row">
+          <div class="w">Dobro!</div>
+          <div class="d">「よし！」にあたる掛け声。直訳は「良い」。<br><span class="ref">英語の "Alright!" や "Okay!" に相当。</span></div>
+        </div>
+        <div class="row">
+          <div class="w">Uhvatit ću</div>
+          <div class="d">「捕まえるぞ」<span class="tag">futur I.</span><br>不定詞 <em>uhvatiti</em>（捕まえる）＋ <em>ću</em>（hotjeti の短い形）。<br>不定詞の語尾 <em>-ti</em> が <em>ću</em> の前で落ちて <em>uhvatit ću</em> になる。</div>
+        </div>
+        <div class="row">
+          <div class="w">kappu</div>
+          <div class="d">「河童を」<span class="tag">akuzativ</span><br><em>kappa</em> は女性名詞（-a 語幹）で、目的語になると語尾が <em>-u</em> に変わる。<br><span class="ref">日本文化由来の語なので、そのまま kappa と書くのが自然。</span></div>
+        </div>
+        <div class="row">
+          <div class="w">preko noći</div>
+          <div class="d">「一晩で」→「一攫千金」のニュアンス。<br><em>preko</em>（〜を越えて）は属格を取るので、<em>noć</em>（夜）が <em>noći</em> になる。</div>
+        </div>
+        <div class="row">
+          <div class="w">postati bogat</div>
+          <div class="d">「金持ちになる」<br><em>postati</em> = 〜になる（完了体）。<em>ću</em> が文頭側にあるので、後ろの動詞は不定詞のまま。<br><span class="ref">話し手が女性なら <em>bogata</em>。</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- BILJEŠKA 2 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">2</div>
+        <div class="jp">「借金作ってなにしてるの？」<small>Izvornik / Japanski dijalog</small></div>
+      </div>
+      <div class="hr">Praviš dugove, što to radiš?</div>
+      <button class="toggle" aria-expanded="true"><span>単語と文法の分析 / Analiza riječi i gramatike</span><span class="arrow">▲</span></button>
+      <div class="body">
+        <h2>Analiza riječi</h2>
+        <div class="row">
+          <div class="w">Praviš</div>
+          <div class="d">「作っている」<span class="tag">prezent</span><br><em>praviti</em>（作る）の2人称単数・現在形。<em>praviti dugove</em> で「借金を作る」という言い方になる。<br><span class="ref">主語 ti は省略できるので書かない（pro-drop）。</span></div>
+        </div>
+        <div class="row">
+          <div class="w">dugove</div>
+          <div class="d">「借金を」<span class="tag">množina · akuzativ</span><br><em>dug</em>（借金）の複数形は <em>dugovi</em>。男性名詞の短い語幹には <em>-ov-</em> が入る。目的語なので対格 <em>dugove</em>。</div>
+        </div>
+        <div class="row">
+          <div class="w">što</div>
+          <div class="d">「何」疑問詞。日本語の「なに」に相当。</div>
+        </div>
+        <div class="row">
+          <div class="w">to</div>
+          <div class="d">「一体」「そんなことを」の強調。<em>što to</em> で「いったい何を」。<br><span class="ref">英語の "what on earth" に近いニュアンス。</span></div>
+        </div>
+        <div class="row">
+          <div class="w">radiš</div>
+          <div class="d">「している」<span class="tag">prezent</span><br><em>raditi</em>（する・働く）の2人称単数・現在形。クロアチア語には「〜している」専用の進行形がなく、現在形で表す。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- BILJEŠKA 3 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">3</div>
+        <div class="jp">「あんたなんか人間じゃない」<small>Izvornik / Japanski dijalog</small></div>
+      </div>
+      <div class="hr">Ti nisi ni čovjek.</div>
+      <button class="toggle" aria-expanded="true"><span>単語と文法の分析 / Analiza riječi i gramatike</span><span class="arrow">▲</span></button>
+      <div class="body">
+        <h2>Analiza riječi</h2>
+        <div class="row">
+          <div class="w">Ti</div>
+          <div class="d">「あんたなんか」<br>主語は省略できるが、突き放す感じを出すためにあえて入れた。<br><span class="ref">敬語の <em>Vi</em> ではなく親称の <em>ti</em> を選ぶことで、見下したニュアンスになる。</span></div>
+        </div>
+        <div class="row">
+          <div class="w">nisi</div>
+          <div class="d">「〜ではない」<span class="tag">negacija</span><br><em>biti</em> の否定形で、<em>ni</em> + <em>si</em> が1語になる。2人称単数・現在。</div>
+        </div>
+        <div class="row">
+          <div class="w">ni</div>
+          <div class="d">「〜ですらない」<br>強調の否定を表す小さな語。クロアチア語では否定が重なっても二重否定にならず、普通の言い方。</div>
+        </div>
+        <div class="row">
+          <div class="w">čovjek</div>
+          <div class="d">「人間」男性名詞。<br><span class="ref">より硬い言い方に <em>ljudsko biće</em>（人間という存在）がある。</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 追加ノートはここにコピペで増やす -->
+
+  </div>
+
+  <aside class="side-col">
+    <div class="side">
+      <h3>📂 メニュー</h3>
+      <a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="checker" aria-hidden="true"></div>
+  <div class="foot">
+    <span>© 2026 Azalea Creative Room</span>
+    <span><a href="contact.html">Piši mi</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.toggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var body=btn.nextElementSibling;
+    var open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!open));
+    body.hidden=open;
+    btn.querySelector('.arrow').textContent=open?'▼':'▲';
+  });
+});
+</script>
+</body>
+</html>
